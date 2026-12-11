@@ -52,3 +52,32 @@ uv sync                    # 安装依赖
 uv run mkdocs serve        # 本地预览，默认 http://127.0.0.1:8000
 uv run mkdocs build        # 构建到 site/，改完先跑一次确认不报错
 ```
+
+## 已知坑
+
+### 热重载静默失效：`click` 必须 ≥ 8.4
+
+`mkdocs serve` 启动后不报错，但改文件不重建、页面永远是首次构建的版本。日志里没有这一行：
+
+```text
+INFO - Watching paths for changes: 'docs', 'mkdocs.yml'
+```
+
+**原因**：`mkdocs/__main__.py` 把同一个参数名定义两次：
+
+```python
+@click.option('--no-livereload', 'livereload', flag_value=False, ...)
+@click.option('--livereload', 'livereload', flag_value=True, default=True, hidden=True)
+```
+
+Click 8.3.x 改了成对 flag 的默认值仲裁规则，`--no-livereload` 的 `flag_value=False` 覆盖掉 `default=True`，于是 livereload 默认关闭。
+
+**修复**：Click 8.4.0 已修正（[pallets/click#3404](https://github.com/pallets/click/pull/3404)），本项目在 `pyproject.toml` 里钉了 `click>=8.4`。若某天又出现同样症状，先查版本：
+
+```bash
+uv run python -c "import importlib.metadata as m; print(m.version('click'))"
+```
+
+兜底手段是启动时显式加 `--livereload`。
+
+mkdocs 侧不会修：最新发布仍为 1.6.1，相关 PR 未合并，因为根因在 Click。
