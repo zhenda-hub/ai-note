@@ -44,6 +44,8 @@ nav:
                       # - Fine-tuning 与 LoRA/PEFT: dl/llm/optim/finetune.md
                       - 模型优化: dl/llm/optim/optim.md
                       - 模型部署: dl/llm/optim/deploy.md
+                - 本地部署选型:
+                      - 5060 Ti 16GB 模型推荐: dl/llm/models/5060ti-agent-models.md
                 - 应用开发:
                       - RAG基础开发: dl/llm/dev/rag.md
                       - Agent入门: dl/llm/dev/agent.md
