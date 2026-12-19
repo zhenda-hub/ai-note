@@ -12,7 +12,6 @@ nav:
           - Hermes入门: dev/hermes-doc.md
           - Codex入门: dev/codex.md
           - Pi入门: dev/pi-doc.md
-          - 本地模型运行: dev/local-llm.md
     - 数学基础:
           - 微积分: math/calculus.md
           - 线性代数: math/linear-algebra.md
