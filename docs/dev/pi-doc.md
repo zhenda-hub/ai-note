@@ -32,3 +32,8 @@ pi-simplify,
 
 ## 套餐
 pi-agent-extensions
+
+
+## 管理mcp
+
+Playright.
