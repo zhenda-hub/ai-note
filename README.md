@@ -1,9 +1,18 @@
 # ai-note
 
-```
-为学习AI领域的小白,写一个 xxxx文档. 以可复制的markdown文件输出. 放进 MkDocs 博客
-```
+AI 学习笔记，使用 MkDocs + Material 构建，发布到 GitHub Pages。
+
+## 本地预览
 
 ```bash
-uv run mkdocs serve -a localhost:8989
+uv sync
+uv run mkdocs serve
+```
+
+默认地址：http://127.0.0.1:8000
+
+## 构建
+
+```bash
+uv run mkdocs build   # 输出到 site/
 ```

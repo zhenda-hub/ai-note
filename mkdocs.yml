@@ -3,7 +3,9 @@ site_name: Zhenda AI Notes
 nav:
     - 首页: index.md
     - 概览: overview.md
-    - AI开发工具: tools.md
+    - AI开发工具:
+          - 常用工具: tools.md
+          - Hermes入门: dev/hermes-doc.md
     - 应用开发:
           - Prompt工程: dev/prompt.md
           - vibe-coding入门: dev/vibe-coding.md
