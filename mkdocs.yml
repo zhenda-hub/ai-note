@@ -47,8 +47,8 @@ nav:
                 - 应用开发:
                       - RAG基础开发: dl/llm/dev/rag.md
                       - Agent入门: dl/llm/dev/agent.md
-                      - 思维导图: dl/llm/dev/mindmap.md
-                      - docs: dl/llm/dev/docs.md
+                      - AI 生成思维导图: dl/llm/dev/mindmap.md
+                      - AI 生成文档: dl/llm/dev/docs.md
 
 # theme: readthedocs
 theme:
